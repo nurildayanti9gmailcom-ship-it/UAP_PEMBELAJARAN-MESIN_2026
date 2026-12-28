@@ -2,6 +2,7 @@ import json
 import numpy as np
 import streamlit as st
 import tensorflow as tf
+from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from PIL import Image
 import pandas as pd
 
@@ -39,8 +40,12 @@ st.markdown("""
 # Memuat model dan nama kelas (pakai cache agar lebih cepat)
 @st.cache_resource
 def load_assets():
-    cnn = tf.keras.models.load_model("models/cnn_model.keras")
-    mobilenet = tf.keras.models.load_model("models/mobilenetv2.keras")
+    cnn = tf.keras.models.load_model("models/cnn_model.keras", safe_mode=False)
+    mobilenet = tf.keras.models.load_model(
+        "models/mobilenetv2.keras",
+        custom_objects={"preprocess_input": preprocess_input},
+        safe_mode=False
+    )
     with open("models/class_names.json", "r") as f:
         classes = json.load(f)
     return cnn, mobilenet, classes
@@ -140,8 +145,8 @@ elif menu == "Tentang Proyek":
     st.markdown("""
     **ClassRoomSense AI** dikembangkan sebagai proyek Ujian Akhir Praktikum (UAP) Pembelajaran Mesin Laboratorium Informatika Universitas Muhammadiyah Malang (UMM).
 
-    - **Dataset:** [Dataset of Student Classroom Behavior (Kaggle)](https://www.kaggle.com/datasets/kaiyueyyds/dataset-of-student-classroom-behavior)
-    - **Arsitektur Model:**
-      1. **Custom CNN:** Jaringan konvolusi 3 blok dengan Batch Normalization, Global Average Pooling, dan Dropout.
-      2. **MobileNetV2:** Transfer learning dengan bobot *ImageNet* yang ringan dan efisien untuk klasifikasi gambar.
+- **Dataset:** [Dataset of Student Classroom Behavior (Kaggle)](https://www.kaggle.com/datasets/kaiyueyyds/dataset-of-student-classroom-behavior)
+- **Arsitektur Model:**
+  1. **Custom CNN:** Jaringan konvolusi 3 blok dengan Batch Normalization, Global Average Pooling, dan Dropout.
+  2. **MobileNetV2:** Transfer learning dengan bobot *ImageNet* yang ringan dan efisien untuk klasifikasi gambar.
     """)
