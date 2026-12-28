@@ -13,18 +13,18 @@ st.set_page_config(
     layout="wide"
 )
 
-# Styling CSS kustom untuk judul dan kotak hasil
+# Styling CSS kustom untuk judul dan kotak hasil (aman untuk dark mode & light mode)
 st.markdown("""
     <style>
     .main-title {
         font-size: 2.5rem;
         font-weight: 700;
-        color: #1E3A8A;
+        color: #60A5FA;
         margin-bottom: 0.2rem;
     }
     .sub-title {
         font-size: 1.1rem;
-        color: #4B5563;
+        color: #9CA3AF;
         margin-bottom: 1.5rem;
     }
     .prediction-box {
@@ -33,6 +33,10 @@ st.markdown("""
         background-color: #EFF6FF;
         border-left: 5px solid #2563EB;
         margin-bottom: 1rem;
+        color: #1F2937;
+    }
+    .prediction-box p, .prediction-box small {
+        color: #1F2937 !important;
     }
     </style>
 """, unsafe_allow_html=True)
